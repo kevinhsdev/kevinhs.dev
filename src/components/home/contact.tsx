@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import { Copy, Download, SendHorizontal } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
@@ -39,6 +40,7 @@ function useContactForm() {
     start(async () => {
       const r = await contactAction({ name, email: from, message: text, website });
       if (r.ok) {
+        track("generate_lead");
         setLog((l) => [...l, text]);
         setMessage("");
         return;

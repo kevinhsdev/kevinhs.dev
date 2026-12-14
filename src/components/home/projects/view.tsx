@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { Link } from "@/i18n/navigation";
 import { prefersReduced } from "@/motion/reduced";
@@ -137,8 +138,7 @@ export function ProjectsView({ cards, labels }: Props) {
                     aria-hidden
                   />
                 ) : card.poster ? (
-                  // eslint-disable-next-line @next/next/no-img-element -- static poster
-                  <img src={card.poster} alt="" />
+                  <Image src={card.poster} alt="" fill sizes="(max-width: 767px) 100vw, 50vw" />
                 ) : (
                   <Soon label={labels.soon} />
                 )}
@@ -195,8 +195,12 @@ export function ProjectsView({ cards, labels }: Props) {
               </span>
               <span className="pl-thumb" aria-hidden>
                 {card.poster ? (
-                  // eslint-disable-next-line @next/next/no-img-element -- static screenshot
-                  <img src={card.poster} alt="" />
+                  <Image
+                    src={card.poster}
+                    alt=""
+                    fill
+                    sizes="(hover: hover) and (min-width: 768px) 22rem, 160px"
+                  />
                 ) : (
                   <Soon label={labels.soon} />
                 )}

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { mountMetalRing } from "./metal-ring";
 import "./mercurio.css";
 
 /** Mercúrio: the pill CTA with the liquid-metal ring; the tint is the site's light accent. */
@@ -26,14 +25,28 @@ export function MetalButton({
     let off: (() => void) | undefined;
     let alive = true;
     const tint = getComputedStyle(el).getPropertyValue("--accent-strong").trim() || undefined;
-    const timer = setTimeout(() => {
-      mountMetalRing(el, tint)
-        .then((d) => (alive ? (off = d) : d()))
-        .catch((err) => console.warn("metal: ficou o anel liso", err));
-    }, 250);
+    // the shader is heavy (WebGL + mask processing): load and mount it only near the screen
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e?.isIntersecting) return;
+        io.disconnect();
+        import("./metal-ring")
+          .then(({ mountMetalRing }) => mountMetalRing(el, tint))
+          .then((d) => (alive ? (off = d) : d()))
+          .catch((err) => console.warn("metal: ficou o anel liso", err));
+      },
+      { rootMargin: "200px" },
+    );
+    // and never during the page load: the plain ring shows until then
+    // (Safari has no requestIdleCallback: a timeout stands in)
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 1000));
+    const watch = () => idle(() => alive && io.observe(el), { timeout: 3000 });
+    if (document.readyState === "complete") watch();
+    else addEventListener("load", watch, { once: true });
     return () => {
       alive = false;
-      clearTimeout(timer);
+      removeEventListener("load", watch);
+      io.disconnect();
       off?.();
     };
   }, []);

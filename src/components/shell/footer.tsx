@@ -89,6 +89,7 @@ export async function SiteFooter() {
         <div className="hz-copy">
           <span>{t("footer.rights", { year: new Date().getFullYear() })}</span>
           <span>{t("footer.built")}</span>
+          <Link href="/privacidade">{t("footer.privacy")}</Link>
           <a href="#main" className="hz-top" aria-label={t("footer.top")}>
             <ArrowUp aria-hidden className="size-4" />
           </a>

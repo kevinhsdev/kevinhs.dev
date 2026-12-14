@@ -240,7 +240,8 @@
     "top": "Back to top",
     "navigate": "Navigate",
     "elsewhere": "Find me",
-    "built": "Built from scratch with Next.js"
+    "built": "Built from scratch with Next.js",
+    "privacy": "Privacy policy"
   },
   "cv": {
     "kicker": "Résumé",

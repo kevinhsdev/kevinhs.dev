@@ -405,6 +405,7 @@
   display: none;
 }
 .pl-thumb {
+  position: relative;
   grid-area: thumb;
   display: block;
   aspect-ratio: 16 / 10;
