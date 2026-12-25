@@ -11,6 +11,8 @@
     "skills": "Habilidades",
     "contact": "Contacto",
     "about": "Sobre mí",
+    "cv": "Currículum",
+    "certificates": "Certificados",
     "skip": "Ir al contenido"
   },
   "menu": {
@@ -90,6 +92,7 @@
     "soon": "Próximamente",
     "featured": "Destacados",
     "other": "Otros proyectos",
+    "sites": "Sitios web",
     "open": "Ver proyecto",
     "repo": "Código",
     "demo": "Demo",
@@ -106,6 +109,7 @@
     "title": "Habilidades",
     "tiers": {
       "daily": "Uso diario",
+      "ai": "IA y agentes",
       "experienced": "Tengo experiencia",
       "learning": "Estudiando ahora",
       "concepts": "Conceptos"

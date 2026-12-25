@@ -4,12 +4,20 @@ From Devicon 2.17.0 (MIT, https://devicon.dev), original color versions: java, s
 javascript, dart, html, css, python, flutter, nodejs, sqlite, docker, postman, maven, intellij,
 vscode, aws, eclipse, supabase, linux. The *-dark.svg files are copies with one dark color lightened for the dark theme.
 
+From Devicon 2.18.0 (MIT): codex, antigravity.
+
+From Lobe Icons (MIT, https://github.com/lobehub/lobe-icons): hermes, grok, openclaw, mcp,
+elevenlabs.
+
+The official app icons, from each product's own site or repository: maestri (themaestri.app),
+higgsfield (higgsfield.ai), openbot (github.com/CopilotKit/OpenBot).
+
 From Simple Icons 16.34.0 (CC0 1.0, https://simpleicons.org): springboot, claude, insomnia,
 obsidian, cursor, v0, n8n, filled with
 their brand colors.
 
 Drawn for this site (no official logo exists): jdbc, testing, security, ai-java, oop, dao, rest,
-layers, uml, versioning, lgpd.
+layers, uml, versioning, lgpd, harness. The Vercel triangle was redrawn by hand.
 
 All logos are trademarks of their respective owners and are used only to name the technology.
 

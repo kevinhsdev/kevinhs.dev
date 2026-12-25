@@ -12,16 +12,18 @@ import { LocaleToggle } from "./locale-toggle";
 import { KevinMark } from "./logo";
 import { SiteMenu } from "./site-menu";
 
-type Item = { key: string; href: string; photo: string };
+type Item = { key: string; href: string };
 
-// Sections of the home are anchors; About is its own page.
+// Sections of the home are anchors; About is its own page, with the certificates on it.
 const ITEMS: Item[] = [
-  { key: "home", href: "/", photo: "/about/adesivos.jpg" },
-  { key: "journey", href: "/#journey", photo: "/about/aviao.jpg" },
-  { key: "projects", href: "/#projects", photo: "/about/notebook.jpg" },
-  { key: "skills", href: "/#skills", photo: "/about/guitarra.jpg" },
-  { key: "contact", href: "/#contact", photo: "/about/volei-jogo.jpg" },
-  { key: "about", href: "/about", photo: "/about/teclado.jpg" },
+  { key: "home", href: "/" },
+  { key: "journey", href: "/#journey" },
+  { key: "projects", href: "/#projects" },
+  { key: "skills", href: "/#skills" },
+  { key: "cv", href: "/#cv" },
+  { key: "contact", href: "/#contact" },
+  { key: "about", href: "/about" },
+  { key: "certificates", href: "/about#certificates" },
 ];
 
 /** Fixed header: the mark, then language, theme and the full-screen menu. */
@@ -89,7 +91,6 @@ export function SiteHeader() {
         items={ITEMS.map((item) => ({
           name: t(`nav.${item.key}`),
           href: `/${locale}${item.href === "/" ? "" : item.href}`,
-          photo: item.photo,
         }))}
         labels={{
           brand: t("brand.codeBy"),

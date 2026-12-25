@@ -24,7 +24,7 @@ export function curtainTo(action: Action, label?: string) {
   else location.assign(action);
 }
 
-const bare = (path: string) => path.replace(/^\/(pt|en)(?=\/|$)/, "") || "/";
+const bare = (path: string) => path.replace(/^\/(pt|en|es)(?=\/|$)/, "") || "/";
 
 /**
  * One accent-coloured curtain for two jobs. On the first visit of a session it covers the page

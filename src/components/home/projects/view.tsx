@@ -8,6 +8,10 @@ import { prefersReduced } from "@/motion/reduced";
 
 export type Card = {
   slug: string;
+  /** Shown as a big card instead of a small one. */
+  lead: boolean;
+  /** Goes in the grid of sites. */
+  site: boolean;
   index: string;
   title: string;
   status: string;
@@ -20,7 +24,14 @@ export type Card = {
 };
 type Props = {
   cards: Card[];
-  labels: { title: string; open: string; count: string; soon: string; other: string };
+  labels: {
+    title: string;
+    open: string;
+    count: string;
+    soon: string;
+    other: string;
+    sites: string;
+  };
 };
 
 /** "Coming soon" where a screenshot will go: the words outlined, a light sweeping, the dots. */
@@ -39,15 +50,35 @@ function Soon({ label }: { label: string }) {
   );
 }
 
+/** The project's video, its picture, or "coming soon". */
+function Media({ card, soon, sizes }: { card: Card; soon: string; sizes: string }) {
+  if (card.video)
+    return (
+      <video
+        src={card.video}
+        poster={card.poster}
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-hidden
+      />
+    );
+  if (card.poster) return <Image src={card.poster} alt="" fill sizes={sizes} />;
+  return <Soon label={soon} />;
+}
+
 /**
- * The featured projects with a video as media cards (the video plays only while on screen), then the
- * rest as a list whose rows show their picture floating by the cursor. Everything rises in.
+ * The featured projects as big cards, then the rest as two grids of smaller ones. A video plays
+ * only while on screen. Everything rises in.
  */
 export function ProjectsView({ cards, labels }: Props) {
   const root = useRef<HTMLElement>(null);
-  const list = useRef<HTMLOListElement>(null);
-  const featured = cards.filter((c) => c.video);
-  const others = cards.filter((c) => !c.video);
+  const featured = cards.filter((c) => c.lead);
+  const lists = [
+    { label: labels.other, cards: cards.filter((c) => !c.lead && !c.site) },
+    { label: labels.sites, cards: cards.filter((c) => !c.lead && c.site) },
+  ];
 
   useEffect(() => {
     const el = root.current!;
@@ -67,38 +98,7 @@ export function ProjectsView({ cards, labels }: Props) {
     );
     el.querySelectorAll(".pc, .pl-item").forEach((c) => io.observe(c));
 
-    // the preview trails the cursor over the list (eased, so it floats rather than sticks)
-    const ol = list.current!;
-    let x = 0;
-    let y = 0;
-    let tx = 0;
-    let ty = 0;
-    let raf = 0;
-    const tick = () => {
-      x += (tx - x) * (reduced ? 1 : 0.18);
-      y += (ty - y) * (reduced ? 1 : 0.18);
-      ol.style.setProperty("--px", `${x}px`);
-      ol.style.setProperty("--py", `${y}px`);
-      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(tick) : 0;
-    };
-    const move = (e: PointerEvent) => {
-      const r = ol.getBoundingClientRect();
-      tx = e.clientX - r.left;
-      ty = e.clientY - r.top;
-      if (e.type === "pointerenter") {
-        x = tx;
-        y = ty;
-      }
-      if (!raf) raf = requestAnimationFrame(tick);
-    };
-    ol.addEventListener("pointerenter", move);
-    ol.addEventListener("pointermove", move);
-    return () => {
-      io.disconnect();
-      cancelAnimationFrame(raf);
-      ol.removeEventListener("pointerenter", move);
-      ol.removeEventListener("pointermove", move);
-    };
+    return () => io.disconnect();
   }, []);
 
   return (
@@ -127,21 +127,7 @@ export function ProjectsView({ cards, labels }: Props) {
           <li key={card.slug} className="pc" data-project={card.slug}>
             <Link href={`/projects/${card.slug}`} className="pc-link group">
               <div className="pc-media">
-                {card.video ? (
-                  <video
-                    src={card.video}
-                    poster={card.poster}
-                    muted
-                    loop
-                    playsInline
-                    preload="none"
-                    aria-hidden
-                  />
-                ) : card.poster ? (
-                  <Image src={card.poster} alt="" fill sizes="(max-width: 767px) 100vw, 50vw" />
-                ) : (
-                  <Soon label={labels.soon} />
-                )}
+                <Media card={card} soon={labels.soon} sizes="(max-width: 767px) 100vw, 57vw" />
               </div>
               <span className="pc-arrow" aria-hidden>
                 <ArrowUpRight className="size-5" />
@@ -172,44 +158,34 @@ export function ProjectsView({ cards, labels }: Props) {
         ))}
       </ol>
 
-      <p className="mt-20 mb-4 font-mono text-xs tracking-widest text-accent uppercase">
-        {labels.other}
-      </p>
-      <ol ref={list} className="pl-list">
-        {others.map((card) => (
-          <li key={card.slug} className="pl-item" data-project={card.slug}>
-            <Link href={`/projects/${card.slug}`} className="pl-row group">
-              <span className="pl-num" aria-hidden>
-                {card.index}
-              </span>
-              <span className="pl-main">
-                <h3 className="pl-title">{card.title}</h3>
-                <span className="pl-tag">{card.tagline}</span>
-              </span>
-              <span className="pl-stack">{card.stack.slice(0, 3).join(" · ")}</span>
-              <span className="pl-status">
-                {card.status} · {card.year}
-              </span>
-              <span className="pl-arrow" aria-hidden>
-                <ArrowUpRight className="size-5" />
-              </span>
-              <span className="pl-thumb" aria-hidden>
-                {card.poster ? (
-                  <Image
-                    src={card.poster}
-                    alt=""
-                    fill
-                    sizes="(hover: hover) and (min-width: 768px) 22rem, 160px"
-                  />
-                ) : (
-                  <Soon label={labels.soon} />
-                )}
-              </span>
-              <span className="sr-only">{labels.open}</span>
-            </Link>
-          </li>
-        ))}
-      </ol>
+      {lists.map((list) => (
+        <div key={list.label}>
+          <p className="mt-20 mb-4 font-mono text-xs tracking-widest text-accent uppercase">
+            {list.label}
+          </p>
+          <ol className="pl-list">
+            {list.cards.map((card) => (
+              <li key={card.slug} className="pl-item" data-project={card.slug}>
+                <Link href={`/projects/${card.slug}`} className="pl-card">
+                  <div className="pl-media">
+                    <Media card={card} soon={labels.soon} sizes="(max-width: 639px) 100vw, 50vw" />
+                  </div>
+                  <span className="pc-arrow" aria-hidden>
+                    <ArrowUpRight className="size-5" />
+                  </span>
+                  <p className="pl-meta">
+                    {card.index} · {card.status} · {card.year}
+                  </p>
+                  <h3 className="pl-title">{card.title}</h3>
+                  <p className="pl-tag">{card.tagline}</p>
+                  <p className="pl-meta pl-stack">{card.stack.slice(0, 3).join(" · ")}</p>
+                  <span className="sr-only">{labels.open}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
     </section>
   );
 }

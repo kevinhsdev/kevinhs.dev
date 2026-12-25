@@ -11,6 +11,8 @@
     "skills": "Skills",
     "contact": "Contact",
     "about": "About",
+    "cv": "Résumé",
+    "certificates": "Certificates",
     "skip": "Skip to content"
   },
   "menu": {
@@ -90,6 +92,7 @@
     "soon": "Coming soon",
     "featured": "Featured",
     "other": "Other projects",
+    "sites": "Websites",
     "open": "View project",
     "repo": "Code",
     "demo": "Demo",
@@ -106,6 +109,7 @@
     "title": "Skills",
     "tiers": {
       "daily": "Daily use",
+      "ai": "AI & agents",
       "experienced": "Experienced",
       "learning": "Learning now",
       "concepts": "Concepts"

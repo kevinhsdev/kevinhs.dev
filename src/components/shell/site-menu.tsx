@@ -7,7 +7,7 @@ import { LocaleToggle } from "./locale-toggle";
 import { KevinMark } from "./logo";
 import "./site-menu.css";
 
-export type MenuItem = { name: string; href: string; photo: string };
+export type MenuItem = { name: string; href: string };
 type Props = {
   open: boolean;
   onClose: () => void;

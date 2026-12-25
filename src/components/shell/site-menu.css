@@ -161,7 +161,7 @@ html:has(.sm[open]) {
 .sm-link {
   position: relative;
   display: inline-block;
-  font-size: clamp(2.6rem, 11vw, 4rem);
+  font-size: clamp(2rem, min(10.5vw, 6vh), 4rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -292,7 +292,7 @@ html:has(.sm[open]) {
     column-gap: 3vw;
   }
   .sm-link {
-    font-size: clamp(2.4rem, 7.2vh, 5rem);
+    font-size: clamp(2rem, min(6.2vh, 4vw), 4.5rem);
   }
   .sm-side {
     padding-top: 0;

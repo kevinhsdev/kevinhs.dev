@@ -56,6 +56,7 @@ export const about = aboutSchema
 
 export const featuredProjects = projects.filter((p) => p.tier === "featured");
 export const otherProjects = projects.filter((p) => p.tier === "other");
+export const siteProjects = projects.filter((p) => p.tier === "site");
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);

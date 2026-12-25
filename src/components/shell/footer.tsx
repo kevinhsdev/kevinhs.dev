@@ -13,7 +13,9 @@ const NAV = [
   { key: "journey", href: "/#journey" },
   { key: "projects", href: "/#projects" },
   { key: "skills", href: "/#skills" },
+  { key: "cv", href: "/#cv" },
   { key: "about", href: "/about" },
+  { key: "certificates", href: "/about#certificates" },
   { key: "contact", href: "/#contact" },
 ] as const;
 

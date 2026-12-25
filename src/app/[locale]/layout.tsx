@@ -72,6 +72,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
                 skills: t("skills"),
                 contact: t("contact"),
                 about: t("about"),
+                cv: t("cv"),
+                certificates: t("certificates"),
               }}
             />
           </ThemeProvider>

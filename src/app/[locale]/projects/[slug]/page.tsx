@@ -3,6 +3,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Box,
+  CreditCard,
   Database,
   Lock,
   MousePointer2,
@@ -60,7 +61,14 @@ const STACK_LOGO: Record<string, { file: string; dark?: boolean }> = {
   "Spring Boot": { file: "springboot" },
   "Spring Data JPA": { file: "spring" },
   Docker: { file: "docker", dark: true },
+  Flutter: { file: "flutter", dark: true },
+  Dart: { file: "dart" },
   "Claude Code": { file: "claude" },
+  Supabase: { file: "supabase" },
+  Codex: { file: "codex" },
+  Antigravity: { file: "antigravity" },
+  Maestri: { file: "maestri" },
+  Higgsfield: { file: "higgsfield" },
 };
 const STACK_ICON: Record<string, React.ComponentType<{ className?: string }>> = {
   PowerShell: Terminal,
@@ -70,6 +78,7 @@ const STACK_ICON: Record<string, React.ComponentType<{ className?: string }>> = 
   GSAP: Sparkles,
   Lenis: MousePointer2,
   Vite: Zap,
+  "Mercado Pago": CreditCard,
 };
 
 function StackMark({ name }: { name: string }) {

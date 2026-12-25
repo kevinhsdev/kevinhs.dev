@@ -16,8 +16,8 @@ no longer matches the blood that actually exists.
 
 ## My role
 
-A **team of 3**. I was responsible for the **DAO layer** and the **MySQL triggers** that update the
-stock, across the Patient, Donor, Donation and Inventory modules.
+A **team of 3**. I was responsible for the **DAO layer**, across the Donor, Donation and
+Inventory modules, and **paired with a teammate** on the **MySQL triggers** that update the stock.
 
 ## Constraints
 
@@ -40,10 +40,10 @@ stock, across the Patient, Donor, Donation and Inventory modules.
 <Diagram
   label="Layers"
   flow={[
-    { title: "Web pages", detail: "donors, donations, stock and compatibility" },
-    { title: "Models", detail: "Donor, Donation, Patient, Stock, Compatibility" },
+    { title: "JSP pages and Servlets", detail: "donors, donations, stock and compatibility" },
+    { title: "Models", detail: "Donor, Donation, Stock, Compatibility" },
     { title: "DAOs (JDBC)", detail: "one per entity, PreparedStatement" },
-    { title: "MySQL 8", detail: "a trigger keeps stock per blood type" },
+    { title: "MySQL 8", detail: "triggers keep stock per blood type" },
   ]}
 />
 
@@ -54,13 +54,23 @@ stock, across the Patient, Donor, Donation and Inventory modules.
 The evidence is in the code itself: `EstoqueDAO` has no method to insert or update, only to query.
 The `ESTOQUE` table is maintained by the trigger fired on every donation.
 
-```java title="src/DAO/EstoqueDAO.java (trimmed)"
-public List<Estoque> consultarTodos() throws ClassNotFoundException, SQLException {
-    Connection con = ConnectionFactory.getConnection();
-    PreparedStatement comando = con.prepareStatement("select * from ESTOQUE");
-    ResultSet rs = comando.executeQuery();
-    // ...builds the list of Estoque (blood type and amount)
+```java title="src/main/java/DAO/EstoqueDAO.java (trimmed)"
+public List<Estoque> consultarTodos() throws SQLException {
+    try (Connection con = ConnectionFactory.getConnection();
+         PreparedStatement comando = con.prepareStatement("select * from ESTOQUE order by tipo_sanguineo");
+         ResultSet rs = comando.executeQuery()) {
+        // ...builds the list of Estoque (blood type and amount)
+    }
 }
+```
+
+```sql title="database/hemocentro.sql (trimmed)"
+CREATE TRIGGER trg_doacao_insert AFTER INSERT ON DOACAO
+FOR EACH ROW
+BEGIN
+    UPDATE ESTOQUE SET qtd_sangue = qtd_sangue + NEW.qtd_sangue
+    WHERE tipo_sanguineo = (SELECT tipo_sanguineo FROM DOADOR WHERE id_doador = NEW.id_doador);
+END$$
 ```
 
 ### Readable blood compatibility
@@ -68,7 +78,7 @@ public List<Estoque> consultarTodos() throws ClassNotFoundException, SQLExceptio
 The rules for who can donate to whom became a single method using Java switch expressions. The code
 is in Portuguese, as the course required.
 
-```java title="src/Model/Compatibilidade.java (trimmed)"
+```java title="src/main/java/Model/Compatibilidade.java (trimmed)"
 return switch (tipoDoador) {
     case "O-"  -> true;                        // universal donor
     case "O+"  -> tipoPaciente.endsWith("+");  // every Rh+
@@ -82,20 +92,26 @@ return switch (tipoDoador) {
 
 ## Results and impact
 
-- Delivered for the course, with the **Patient, Donor, Donation and Inventory** modules and the
+- Delivered for the course, with the **Donor, Donation and Inventory** modules and the
   compatibility screen.
 - In practice, it's where I solidified **JDBC, the DAO pattern and layered design**, the foundation of
   what I'm now studying with Spring Data JPA.
 
-## What I'd do differently and next steps
+## What changed after delivery
 
-It was a team project. Looking at the code today, I'd change:
+In December 2026 I went back to the project, with help from AI agents, and fixed what bothered me in
+the published version:
 
-- use `try-with-resources`, since some queries open a connection and never close it;
-- update a donation by its own `id`, not by `id_doador`, which changes every donation from the same
-  donor;
-- commit the database script (tables and trigger) next to the code;
-- write tests for `Compatibilidade`, the easiest rule to test and the most expensive to get wrong.
+- **the screens talk to the Java code**: one servlet per screen, with validation and clear messages;
+- **the database script is in the repository**, with four triggers: recording, correcting or deleting
+  a donation, and correcting a donor's blood type;
+- **the interface was redesigned**: stock shows as blood bags that fill up, with light and dark themes
+  and mobile support;
+- **every connection is closed**, with `try-with-resources`;
+- **a donation is updated by its own `id`**; before, the change hit every donation from the same donor;
+- **there are tests** for all 64 compatibility combinations and for the triggers, on a real MySQL.
+
+What is still missing for real-world use is login and access control.
 
 ## Links
 

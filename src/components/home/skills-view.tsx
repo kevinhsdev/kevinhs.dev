@@ -11,7 +11,7 @@ export type Skill = {
   logo?: { file: string; dark?: boolean };
 };
 type Props = { items: Skill[]; tiers: Record<SkillTier, string>; label: string };
-const ORDER: SkillTier[] = ["daily", "experienced", "learning", "concepts"];
+const ORDER: SkillTier[] = ["daily", "ai", "experienced", "learning", "concepts"];
 
 export function Logo({ logo, className }: { logo: NonNullable<Skill["logo"]>; className: string }) {
   return (
@@ -46,11 +46,11 @@ function Mark({ s, size }: { s: Skill; size: string }) {
   return <b className="ska-initials">{initials}</b>;
 }
 
-/** A tool on the belt: its logo and name. */
-function Chip({ s }: { s: Skill & { logo: NonNullable<Skill["logo"]> } }) {
+/** A tool on the belt: its logo (or initials) and name. */
+function Chip({ s }: { s: Skill }) {
   return (
     <span className="sk-chip">
-      <Logo logo={s.logo} className="size-6" />
+      <Mark s={s} size="size-6" />
       {s.name}
     </span>
   );
@@ -74,9 +74,7 @@ export function SkillsView({ items, tiers, label }: Props) {
     return () => io.disconnect();
   }, []);
 
-  const chips = items
-    .filter((s): s is Skill & { logo: NonNullable<Skill["logo"]> } => !!s.logo)
-    .map((s) => <Chip key={s.name} s={s} />);
+  const chips = items.map((s) => <Chip key={s.name} s={s} />);
   const half = Math.ceil(chips.length / 2);
   return (
     <>

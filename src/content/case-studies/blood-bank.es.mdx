@@ -17,8 +17,8 @@ de coincidir con la sangre que realmente existe.
 
 ## Mi rol
 
-Un **equipo de 3**. Fui responsable de la **capa DAO** y de los **triggers de MySQL** que actualizan
-el stock, en los módulos de Paciente, Donante, Donación y Stock.
+Un **equipo de 3**. Fui responsable de la **capa DAO**, en los módulos de Donante,
+Donación y Stock, e hice **en pareja** los **triggers de MySQL** que actualizan el stock.
 
 ## Restricciones
 
@@ -41,10 +41,10 @@ el stock, en los módulos de Paciente, Donante, Donación y Stock.
 <Diagram
   label="Capas"
   flow={[
-    { title: "Páginas web", detail: "donantes, donaciones, stock y compatibilidad" },
-    { title: "Modelos", detail: "Donante, Donación, Paciente, Stock, Compatibilidad" },
+    { title: "Páginas JSP y Servlets", detail: "donantes, donaciones, stock y compatibilidad" },
+    { title: "Modelos", detail: "Donante, Donación, Stock, Compatibilidad" },
     { title: "DAOs (JDBC)", detail: "uno por entidad, PreparedStatement" },
-    { title: "MySQL 8", detail: "un trigger mantiene el stock por tipo sanguíneo" },
+    { title: "MySQL 8", detail: "los triggers mantienen el stock por tipo sanguíneo" },
   ]}
 />
 
@@ -55,13 +55,23 @@ el stock, en los módulos de Paciente, Donante, Donación y Stock.
 La prueba está en el propio código: `EstoqueDAO` no tiene métodos para insertar ni actualizar, solo
 para consultar. La tabla `ESTOQUE` la mantiene el trigger que se dispara en cada donación.
 
-```java title="src/DAO/EstoqueDAO.java (trimmed)"
-public List<Estoque> consultarTodos() throws ClassNotFoundException, SQLException {
-    Connection con = ConnectionFactory.getConnection();
-    PreparedStatement comando = con.prepareStatement("select * from ESTOQUE");
-    ResultSet rs = comando.executeQuery();
-    // ...builds the list of Estoque (blood type and amount)
+```java title="src/main/java/DAO/EstoqueDAO.java (trimmed)"
+public List<Estoque> consultarTodos() throws SQLException {
+    try (Connection con = ConnectionFactory.getConnection();
+         PreparedStatement comando = con.prepareStatement("select * from ESTOQUE order by tipo_sanguineo");
+         ResultSet rs = comando.executeQuery()) {
+        // ...arma la lista de Estoque (tipo sanguíneo y cantidad)
+    }
 }
+```
+
+```sql title="database/hemocentro.sql (resumido)"
+CREATE TRIGGER trg_doacao_insert AFTER INSERT ON DOACAO
+FOR EACH ROW
+BEGIN
+    UPDATE ESTOQUE SET qtd_sangue = qtd_sangue + NEW.qtd_sangue
+    WHERE tipo_sanguineo = (SELECT tipo_sanguineo FROM DOADOR WHERE id_doador = NEW.id_doador);
+END$$
 ```
 
 ### Compatibilidad sanguínea legible
@@ -69,7 +79,7 @@ public List<Estoque> consultarTodos() throws ClassNotFoundException, SQLExceptio
 Las reglas de quién puede donar a quién se convirtieron en un solo método con switch expressions de
 Java. El código está en portugués, como pedía la materia.
 
-```java title="src/Model/Compatibilidade.java (trimmed)"
+```java title="src/main/java/Model/Compatibilidade.java (trimmed)"
 return switch (tipoDoador) {
     case "O-"  -> true;                        // universal donor
     case "O+"  -> tipoPaciente.endsWith("+");  // every Rh+
@@ -83,20 +93,27 @@ return switch (tipoDoador) {
 
 ## Resultados e impacto
 
-- Entregado para la materia, con los módulos de **Paciente, Donante, Donación y Stock** y la
+- Entregado para la materia, con los módulos de **Donante, Donación y Stock** y la
   pantalla de compatibilidad.
 - En la práctica, fue donde consolidé **JDBC, el patrón DAO y el diseño en capas**, la base de lo que
   hoy estudio con Spring Data JPA.
 
-## Qué haría distinto y próximos pasos
+## Qué cambió después de la entrega
 
-Fue un proyecto en equipo. Mirando el código hoy, cambiaría:
+En diciembre de 2026 volví al proyecto, con apoyo de agentes de IA, y corregí lo que me molestaba en la
+versión publicada:
 
-- usar `try-with-resources`, porque algunas consultas abren una conexión y nunca la cierran;
-- actualizar una donación por su propio `id`, no por `id_doador`, que cambia todas las donaciones del
+- **las pantallas hablan con Java**: un servlet por pantalla, con validación y mensajes claros;
+- **el script de la base está en el repositorio**, con cuatro triggers: registrar, corregir o borrar una
+  donación y corregir el tipo sanguíneo del donante;
+- **la interfaz se rediseñó**: el stock aparece como bolsas de sangre que se llenan, con tema claro y
+  oscuro y uso en el móvil;
+- **toda conexión se cierra**, con `try-with-resources`;
+- **la donación se actualiza por su propio `id`**; antes, el cambio afectaba a todas las donaciones del
   mismo donante;
-- versionar el script de la base (tablas y trigger) junto al código;
-- escribir pruebas para `Compatibilidade`, la regla más fácil de probar y la más cara si falla.
+- **hay pruebas** para las 64 combinaciones de compatibilidad y para los triggers, en un MySQL real.
+
+Para un uso real todavía faltan el inicio de sesión y el control de acceso.
 
 ## Enlaces
 

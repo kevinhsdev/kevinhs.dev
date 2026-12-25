@@ -176,7 +176,8 @@ export const projectSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   /** A plain string when the name is the same in both languages. */
   title: z.union([z.string(), localized]),
-  tier: z.enum(["featured", "other"]),
+  /** Which list of the home page it goes in. */
+  tier: z.enum(["featured", "other", "site"]),
   status: z.enum(projectStatuses),
   year: z.number().int().min(2020),
   tagline: localized,
@@ -209,7 +210,7 @@ export const projectSchema = z.object({
 });
 export type Project = z.infer<typeof projectSchema>;
 
-export const skillTiers = ["daily", "experienced", "learning", "concepts"] as const;
+export const skillTiers = ["daily", "ai", "experienced", "learning", "concepts"] as const;
 export type SkillTier = (typeof skillTiers)[number];
 
 export const skillGroupSchema = z.object({

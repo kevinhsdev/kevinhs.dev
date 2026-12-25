@@ -39,6 +39,19 @@ for (const path of PAGES) {
   });
 }
 
+for (const [name, id] of [
+  ["Currículo", "cv"],
+  ["Certificados", "certificates"],
+] as const) {
+  test(`menu: ${name} goes straight to #${id}`, async ({ page }) => {
+    await page.goto("/pt?pronto", { waitUntil: "load" });
+    await page.getByRole("button", { name: "Menu" }).click();
+    await page.getByRole("dialog").getByRole("link", { name }).click();
+    await expect(page.locator(`#${id}`)).toBeInViewport({ timeout: 30_000 });
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
+  });
+}
+
 test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
   test("/pt: no smooth scroll, every journey chapter visible", async ({ page }) => {

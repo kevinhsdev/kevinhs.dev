@@ -1,14 +1,19 @@
 import { getTranslations } from "next-intl/server";
-import { featuredProjects, otherProjects, pick } from "@/content";
+import { featuredProjects, otherProjects, pick, siteProjects } from "@/content";
 import type { Locale } from "@/i18n/routing";
 import { ProjectsView, type Card } from "./view";
 import "./projects.css";
 
-/** The 7 projects as media cards: featured first, the ones with a video lead the grid. */
+/** The first featured projects get a big card; the others stay in the list (and in the CV). */
+const LEADS = 3;
+
+/** Every project: the featured ones with media as cards, then the systems and the sites as lists. */
 export async function HomeProjects({ locale }: { locale: Locale }) {
   const t = await getTranslations("projects");
-  const cards: Card[] = [...featuredProjects, ...otherProjects].map((p, i) => ({
+  const cards: Card[] = [...featuredProjects, ...otherProjects, ...siteProjects].map((p, i) => ({
     slug: p.slug,
+    lead: i < LEADS,
+    site: p.tier === "site",
     index: String(i + 1).padStart(2, "0"),
     title: pick(p.title, locale),
     status: t(`status.${p.status}`),
@@ -18,7 +23,7 @@ export async function HomeProjects({ locale }: { locale: Locale }) {
     metric: p.metrics[0]
       ? { value: p.metrics[0].value, label: pick(p.metrics[0].label, locale) }
       : undefined,
-    // TODO(kevin): screenshots for blood-bank, oase-lar and finance-api.
+    // TODO(kevin): screenshots for oase-lar and finance-api.
     poster: p.teaser?.poster ?? p.presentation?.poster ?? p.cover,
     video: p.teaser?.src ?? p.presentation?.src,
   }));
@@ -31,6 +36,7 @@ export async function HomeProjects({ locale }: { locale: Locale }) {
         count: t("count", { n: cards.length }),
         soon: t("soon"),
         other: t("other"),
+        sites: t("sites"),
       }}
     />
   );

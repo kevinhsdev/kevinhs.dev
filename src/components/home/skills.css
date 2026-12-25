@@ -17,6 +17,9 @@
 .ska-item[data-tier="daily"] {
   --tc: var(--accent);
 }
+.ska-item[data-tier="ai"] {
+  --tc: #e0699b;
+}
 .ska-item[data-tier="experienced"] {
   --tc: #1fb57f;
 }
