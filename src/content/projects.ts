@@ -508,9 +508,9 @@ export const projects = [
     status: "in-development",
     year: 2026,
     tagline: {
-      pt: "Protótipo do novo site da escola onde trabalho",
-      en: "A prototype for the new website of the school where I work",
-      es: "Prototipo del nuevo sitio de la escuela donde trabajo",
+      pt: "Protótipo do novo site da escola onde trabalhei",
+      en: "A prototype for the new website of the school where I worked",
+      es: "Prototipo del nuevo sitio de la escuela donde trabajé",
     },
     summary: {
       pt: "Site institucional em HTML, CSS e JavaScript puros, com ensino, estrutura, intercâmbio, matrículas 2027 (editais e listas de materiais), atividades e contato. Ainda não foi adotado pela escola: é um protótipo que vou propor.",

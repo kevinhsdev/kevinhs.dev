@@ -28,7 +28,7 @@ export const timeline = [
       focus: "38% 45%",
     },
     start: "2025-08",
-    end: "present",
+    end: "2026-12",
     highlights: [
       {
         pt: "Criei o KIRI, ferramenta web com OCR que classifica e renomeia documentos escolares, levando a secretaria de ~100 para ~300 documentos por dia (3×) e uma turma (~200 documentos) de 3 dias para até 1.",

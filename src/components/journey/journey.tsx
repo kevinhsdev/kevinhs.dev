@@ -39,7 +39,7 @@ export async function Journey({ locale }: { locale: Locale }) {
         line: umc.org,
       },
       {
-        kicker: `${year(oase.start)} → ${t("present")}`,
+        kicker: `${year(oase.start)} → ${year(oase.end)}`,
         heading: pick(oase.title, locale),
         line: oase.org,
       },

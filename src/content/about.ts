@@ -9,9 +9,9 @@ import type { aboutSchema } from "./schema";
  */
 export const about = {
   lede: {
-    pt: "Estudo Engenharia de Software na UMC e trabalho desde os 17. Hoje sou Jovem Aprendiz na secretaria de uma escola, onde vi problemas reais e construí as soluções que a equipe usa todo dia.",
-    en: "I study Software Engineering at UMC and have been working since I was 17. Today I'm an apprentice in a school's office, where I found real problems and built the tools the team uses every day.",
-    es: "Estudio Ingeniería de Software en la UMC y trabajo desde los 17. Hoy soy aprendiz en la secretaría de una escuela, donde encontré problemas reales y construí las herramientas que el equipo usa todos los días.",
+    pt: "Estudo Engenharia de Software na UMC e trabalho desde os 17. Fui Jovem Aprendiz na secretaria de uma escola, onde vi problemas reais e construí as soluções que a equipe usa todo dia.",
+    en: "I study Software Engineering at UMC and have been working since I was 17. I was an apprentice in a school's office, where I found real problems and built the tools the team uses every day.",
+    es: "Estudio Ingeniería de Software en la UMC y trabajo desde los 17. Fui aprendiz en la secretaría de una escuela, donde encontré problemas reales y construí las herramientas que el equipo usa todos los días.",
   },
   headline: {
     pt: "Vejo um problema de perto e construo a solução.",
@@ -30,9 +30,9 @@ export const about = {
     {
       label: { pt: "Hoje", en: "Today", es: "Hoy" },
       text: {
-        pt: "Estudo Engenharia de Software na UMC e sou Jovem Aprendiz na secretaria de uma escola. Lá vi problemas reais e construí o KIRI e o SEK, que a equipe usa todos os dias.",
-        en: "I study Software Engineering at UMC and I'm an apprentice in a school's office. There I found real problems and built KIRI and SEK, which the team uses every day.",
-        es: "Estudio Ingeniería de Software en la UMC y soy aprendiz en la secretaría de una escuela. Allí encontré problemas reales y construí KIRI y SEK, que el equipo usa todos los días.",
+        pt: "Estudo Engenharia de Software na UMC e fui Jovem Aprendiz na secretaria de uma escola. Lá vi problemas reais e construí o KIRI e o SEK, que a equipe usa todos os dias.",
+        en: "I study Software Engineering at UMC and was an apprentice in a school's office. There I found real problems and built KIRI and SEK, which the team uses every day.",
+        es: "Estudio Ingeniería de Software en la UMC y fui aprendiz en la secretaría de una escuela. Allí encontré problemas reales y construí KIRI y SEK, que el equipo usa todos los días.",
       },
     },
     {

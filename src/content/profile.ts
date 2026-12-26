@@ -20,9 +20,9 @@ export const profile = {
     es: "Construyo software que un equipo real usa todos los días.",
   },
   proof: {
-    pt: "3× mais documentos por dia: ferramenta que criei e está em uso diário na secretaria da escola onde trabalho.",
-    en: "3× more documents a day: a tool I built that the school office where I work uses daily.",
-    es: "3× más documentos al día: una herramienta que creé y que la secretaría de la escuela donde trabajo usa a diario.",
+    pt: "3× mais documentos por dia: ferramenta que criei e está em uso diário na secretaria da escola onde trabalhei.",
+    en: "3× more documents a day: a tool I built that the school office where I worked uses daily.",
+    es: "3× más documentos al día: una herramienta que creé y que la secretaría de la escuela donde trabajé usa a diario.",
   },
   stackLine: "Java · Spring Boot · MySQL",
   interests: {
@@ -86,9 +86,9 @@ export const profile = {
     },
   ],
   aboutShort: {
-    pt: "Estudo Engenharia de Software na UMC e trabalho desde os 17. Hoje sou Jovem Aprendiz na secretaria de uma escola, onde criei o KIRI e o SEK, que a equipe usa todo dia.",
-    en: "I study Software Engineering at UMC and have been working since I was 17. Today I'm an apprentice in a school's office, where I built KIRI and SEK, which the team uses every day.",
-    es: "Estudio Ingeniería de Software en la UMC y trabajo desde los 17. Hoy soy aprendiz en la secretaría de una escuela, donde creé KIRI y SEK, que el equipo usa todos los días.",
+    pt: "Estudo Engenharia de Software na UMC e trabalho desde os 17. Fui Jovem Aprendiz na secretaria de uma escola, onde criei o KIRI e o SEK, que a equipe usa todo dia.",
+    en: "I study Software Engineering at UMC and have been working since I was 17. I was an apprentice in a school's office, where I built KIRI and SEK, which the team uses every day.",
+    es: "Estudio Ingeniería de Software en la UMC y trabajo desde los 17. Fui aprendiz en la secretaría de una escuela, donde creé KIRI y SEK, que el equipo usa todos los días.",
   },
   startedCoding: {
     age: 15,
