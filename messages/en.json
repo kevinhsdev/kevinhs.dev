@@ -163,7 +163,7 @@
     "metrics": "Numbers",
     "stack": "Stack",
     "links": "Links",
-    "video": "{title} presentation video",
+    "video": "{title} video",
     "videoNote": "in Portuguese",
     "screenshot": "{title} home screen",
     "previous": "Previous",
@@ -176,7 +176,7 @@
     "statusLabel": "Status",
     "stackCount": "{count} technologies",
     "contents": "In this case study",
-    "play": "Watch the presentation",
+    "play": "Watch the video",
     "nextProject": "Next project"
   },
   "about": {

@@ -1,0 +1,62 @@
+<Tldr>
+  Um app de gastos feito **em equipe de 3 na faculdade**, em que cuidei do **código Flutter e dos
+  testes**. Ele responde uma pergunta só: **quanto dá para gastar hoje**.
+</Tldr>
+
+## Apresentação
+
+<Video
+  src="/projects/fold/apresentacao.mp4"
+  title="Apresentação"
+  duration="0:59"
+  label="Vídeo de apresentação do Fold, com música"
+  cta="Assistir"
+/>
+
+Os nomes e valores dos dois vídeos são fictícios.
+
+## Problema
+
+Muita gente, principalmente estudante, não sabe para onde vai o dinheiro do mês. Anotar em papel ou
+em planilha dá trabalho, e o que dá trabalho a gente larga na segunda semana.
+
+## Meu papel
+
+Trabalho em **equipe de 3 pessoas**. Fiquei com o **desenvolvimento**: todo o código Flutter e os
+testes. O design no Figma, a documentação e o quadro de tarefas ficaram com as minhas colegas.
+
+## Decisões técnicas
+
+| Decisão                                   | Alternativa                 | Por quê                                                                             |
+| ----------------------------------------- | --------------------------- | ----------------------------------------------------------------------------------- |
+| Dinheiro em **centavos inteiros**         | Número com vírgula (double) | `0.1 + 0.2` não dá `0.3` em double. Com inteiros, a soma fecha sempre.              |
+| Conta **opcional**                        | Cadastro obrigatório        | Abre na hora e funciona sem internet. A conta só entra para usar em mais aparelhos. |
+| **Modelo sem Flutter** (`transacao.dart`) | Contas dentro das telas     | As regras podem ser testadas sozinhas, sem abrir o app.                             |
+| **Desfazer** em vez de "tem certeza?"     | Janela de confirmação       | Apagar fica rápido, e quem errou volta atrás, mesmo depois de apagar dois seguidos. |
+| Gráficos **desenhados no próprio código** | Biblioteca de gráficos      | São gráficos simples, e assim eles seguem o visual e o toque do resto do app.       |
+
+## O que mudou na versão 3
+
+Em dezembro de 2026 voltei ao projeto sozinho, com apoio de agentes de IA:
+
+- **livre para gastar hoje**: o valor já desconta contas, faturas e metas;
+- **"E se eu comprar?"**: você digita o preço, e ele olha os próximos meses e diz se cabe;
+- **todos os cartões juntos**, empilhados, cada um com a sua fatura;
+- **avisos úteis**: assinatura que subiu, cobrança repetida, garantia e prazo de devolução;
+- **calendário da liberdade**: quando cada parcela acaba e quanto volta para o bolso;
+- **pessoal e trabalho separados**, para quem mistura os dois no mesmo celular;
+- **importar extrato ou planilha**, e lançar um gasto escrevendo uma frase;
+- **conta opcional**, com uma API minha em Java e Spring Boot, para usar em qualquer aparelho.
+
+São 155 testes automáticos.
+
+No Android, o app também foi feito para ler os avisos do banco, ouvir a sua voz e ler o preço de uma
+etiqueta. Essa parte ainda falta testar em um celular de verdade. Também falta o "esqueci a senha".
+
+## Links
+
+- [Abrir o app](https://kevinhsdev.github.io/fold/)
+- [Código no GitHub](https://github.com/kevinhsdev/fold)
+
+Música do vídeo de apresentação: ["Ether Disco"](https://incompetech.com), de Kevin MacLeod, licença
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), editada do original.

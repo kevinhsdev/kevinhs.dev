@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
 import type { MDXComponents, MDXContent } from "mdx/types";
 import { Fragment, type ComponentProps, type ReactNode } from "react";
+import { VideoPlayer } from "@/components/project/video-player";
 import type { Locale } from "@/i18n/routing";
 
 /** "Decisões técnicas e trade-offs" → "decisoes-tecnicas-e-trade-offs": the id of a section. */
@@ -168,4 +169,5 @@ export const mdxComponents: MDXComponents = {
   ),
   Tldr,
   Diagram,
+  Video: VideoPlayer,
 };

@@ -163,7 +163,7 @@
     "metrics": "Números",
     "stack": "Stack",
     "links": "Links",
-    "video": "Vídeo de apresentação do {title}",
+    "video": "Vídeo do {title}",
     "videoNote": "em português",
     "screenshot": "Tela inicial do {title}",
     "previous": "Anterior",
@@ -176,7 +176,7 @@
     "statusLabel": "Status",
     "stackCount": "{count} tecnologias",
     "contents": "Neste estudo",
-    "play": "Assistir à apresentação",
+    "play": "Assistir ao vídeo",
     "nextProject": "Próximo projeto"
   },
   "about": {

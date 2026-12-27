@@ -1,0 +1,62 @@
+<Tldr>
+  An expense app built **by a university team of 3**, where I handled the **Flutter code and the
+  tests**. It answers a single question: **how much can I spend today**.
+</Tldr>
+
+## Presentation
+
+<Video
+  src="/projects/fold/apresentacao.mp4"
+  title="Presentation"
+  duration="0:59"
+  label="Fold presentation video, with music, in Portuguese"
+  cta="Watch"
+/>
+
+The names and amounts in both videos are fictional.
+
+## Problem
+
+Many people, students above all, don't know where the month's money goes. Writing it down on paper or
+in a spreadsheet is a chore, and chores get dropped by the second week.
+
+## My role
+
+**Team of 3**. I took care of **development**: all the Flutter code and the tests. My teammates
+handled the Figma design, the documentation and the task board.
+
+## Technical decisions
+
+| Decision                                     | Alternative              | Why                                                                          |
+| -------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------- |
+| Money as **whole cents**                     | Decimal numbers (double) | `0.1 + 0.2` is not `0.3` in double. With integers, the totals always add up. |
+| **Optional** account                         | Mandatory sign-up        | It opens right away and works offline. The account is only for more devices. |
+| **Model without Flutter** (`transacao.dart`) | Math inside the screens  | The rules can be tested on their own, without opening the app.               |
+| **Undo** instead of "are you sure?"          | Confirmation dialog      | Deleting stays fast, and a mistake can be reverted, even after two in a row. |
+| Charts **drawn in the app's own code**       | Chart library            | The charts are simple, and this way they match the look and feel of the app. |
+
+## What changed in version 3
+
+In December 2026 I came back to the project on my own, with help from AI agents:
+
+- **free to spend today**: the amount already discounts bills, card statements and goals;
+- **"What if I buy it?"**: type the price, and it looks at the coming months and says if it fits;
+- **all cards together**, stacked, each with its own statement;
+- **useful warnings**: a subscription that went up, a repeated charge, warranty and return deadlines;
+- **freedom calendar**: when each installment plan ends and how much comes back to you;
+- **personal and work kept apart**, for people who mix both on the same phone;
+- **importing a statement or spreadsheet**, and logging an expense by writing a sentence;
+- **optional account**, backed by my own API in Java and Spring Boot, to use it on any device.
+
+There are 155 automated tests.
+
+On Android, the app was also built to read bank notifications, listen to your voice and read the price
+on a tag. That part has not been tested on a real phone yet. "Forgot my password" is also missing.
+
+## Links
+
+- [Open the app](https://kevinhsdev.github.io/fold/)
+- [Code on GitHub](https://github.com/kevinhsdev/fold)
+
+Music in the presentation video: ["Ether Disco"](https://incompetech.com) by Kevin MacLeod, licensed
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), edited from the original.
