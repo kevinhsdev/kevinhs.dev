@@ -18,10 +18,11 @@ test("featured and other projects follow the content tiers", () => {
   expect(featuredProjects.map((p) => p.slug)).toEqual([
     "sek",
     "kiri",
+    "fold",
     "apolo-studio",
     "blood-bank",
   ]);
-  expect(otherProjects.map((p) => p.slug)).toEqual(["oase-lar", "fold", "finance-api"]);
+  expect(otherProjects.map((p) => p.slug)).toEqual(["oase-lar"]);
   expect(siteProjects.map((p) => p.slug)).toEqual(["rumo", "ladrilho-games", "site-lut"]);
 });
 

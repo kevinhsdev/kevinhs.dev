@@ -1,6 +1,7 @@
 <Tldr>
   An expense app built **by a university team of 3**, where I handled the **Flutter code and the
-  tests**. It answers a single question: **how much can I spend today**.
+  tests**. It answers a single question: **how much can I spend today**. Later I built the **Java
+  API** that keeps the account of anyone using more than one device.
 </Tldr>
 
 ## Presentation
@@ -23,7 +24,7 @@ in a spreadsheet is a chore, and chores get dropped by the second week.
 ## My role
 
 **Team of 3**. I took care of **development**: all the Flutter code and the tests. My teammates
-handled the Figma design, the documentation and the task board.
+handled the Figma design, the documentation and the task board. Version 3 and the API came after delivery, on my own.
 
 ## Technical decisions
 
@@ -34,6 +35,31 @@ handled the Figma design, the documentation and the task board.
 | **Model without Flutter** (`transacao.dart`) | Math inside the screens  | The rules can be tested on their own, without opening the app.               |
 | **Undo** instead of "are you sure?"          | Confirmation dialog      | Deleting stays fast, and a mistake can be reverted, even after two in a row. |
 | Charts **drawn in the app's own code**       | Chart library            | The charts are simple, and this way they match the look and feel of the app. |
+
+## The Java API
+
+The app works on its own. When someone creates an account, the API I built with **Java 25** and
+**Spring Boot** steps in: the app sends what changed and gets the state of the account back.
+
+<Diagram
+  label="The path of an expense"
+  flow={[
+    { title: "Flutter app", detail: "saves on the device first, even offline" },
+    { title: "Spring Boot API", detail: "checks the login, validates and applies the changes" },
+    { title: "PostgreSQL", detail: "stores the data, kept apart per account" },
+  ]}
+/>
+
+- **You only see what is yours:** asking for someone else's data returns "not found", and the database
+  itself prevents mixing accounts, even if the Java code fails.
+- **Nothing is duplicated:** the device creates the entry's code. If the connection drops halfway and it
+  sends again, the API updates instead of creating another one.
+- **Installments without losing a cent:** R$ 100.00 in 3 becomes 33.34 + 33.33 + 33.33.
+- **Protected account:** a limit on password attempts, sign out of every device and account deletion.
+- **65 automated tests**, most of them against a real PostgreSQL created just for the test.
+
+The API runs on a free plan that shuts down when nobody is using it, so the first access to the account
+can take about a minute.
 
 ## What changed in version 3
 
@@ -46,9 +72,9 @@ In December 2026 I came back to the project on my own, with help from AI agents:
 - **freedom calendar**: when each installment plan ends and how much comes back to you;
 - **personal and work kept apart**, for people who mix both on the same phone;
 - **importing a statement or spreadsheet**, and logging an expense by writing a sentence;
-- **optional account**, backed by my own API in Java and Spring Boot, to use it on any device.
+- **optional account**, to use it on any device.
 
-There are 155 automated tests.
+There are 155 automated tests in the app.
 
 On Android, the app was also built to read bank notifications, listen to your voice and read the price
 on a tag. That part has not been tested on a real phone yet. "Forgot my password" is also missing.
@@ -56,7 +82,8 @@ on a tag. That part has not been tested on a real phone yet. "Forgot my password
 ## Links
 
 - [Open the app](https://kevinhsdev.github.io/fold/)
-- [Code on GitHub](https://github.com/kevinhsdev/fold)
+- [App code on GitHub](https://github.com/kevinhsdev/fold)
+- [API code on GitHub](https://github.com/kevinhsdev/studying-spring-boot-api-rest)
 
 Music in the presentation video: ["Ether Disco"](https://incompetech.com) by Kevin MacLeod, licensed
 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), edited from the original.

@@ -5,7 +5,7 @@ import { ProjectsView, type Card } from "./view";
 import "./projects.css";
 
 /** The first featured projects get a big card; the others stay in the list (and in the CV). */
-const LEADS = 3;
+const LEADS = 4;
 
 /** Every project: the featured ones with media as cards, then the systems and the sites as lists. */
 export async function HomeProjects({ locale }: { locale: Locale }) {
@@ -23,7 +23,6 @@ export async function HomeProjects({ locale }: { locale: Locale }) {
     metric: p.metrics[0]
       ? { value: p.metrics[0].value, label: pick(p.metrics[0].label, locale) }
       : undefined,
-    // TODO(kevin): screenshots for finance-api.
     poster: p.teaser?.poster ?? p.presentation?.poster ?? p.cover,
     video: p.teaser?.src ?? p.presentation?.src,
   }));

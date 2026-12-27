@@ -1,6 +1,7 @@
 <Tldr>
   Una app de gastos hecha **en equipo de 3 en la universidad**, en la que me ocupé del **código
-  Flutter y de las pruebas**. Responde una sola pregunta: **cuánto puedo gastar hoy**.
+  Flutter y de las pruebas**. Responde una sola pregunta: **cuánto puedo gastar hoy**. Después hice
+  la **API en Java** que guarda la cuenta de quien usa más de un dispositivo.
 </Tldr>
 
 ## Presentación
@@ -23,7 +24,8 @@ planilla da trabajo, y lo que da trabajo se abandona en la segunda semana.
 ## Mi papel
 
 Trabajo en **equipo de 3 personas**. Me ocupé del **desarrollo**: todo el código Flutter y las pruebas.
-El diseño en Figma, la documentación y el tablero de tareas quedaron a cargo de mis compañeras.
+El diseño en Figma, la documentación y el tablero de tareas quedaron a cargo de mis compañeras. La versión 3 y
+la API llegaron después de la entrega, por mi cuenta.
 
 ## Decisiones técnicas
 
@@ -34,6 +36,31 @@ El diseño en Figma, la documentación y el tablero de tareas quedaron a cargo d
 | **Modelo sin Flutter** (`transacao.dart`)  | Cuentas dentro de las pantallas | Las reglas pueden probarse solas, sin abrir la app.                                   |
 | **Deshacer** en vez de "¿estás seguro?"    | Ventana de confirmación         | Borrar es rápido, y quien se equivocó vuelve atrás, incluso tras borrar dos seguidos. |
 | Gráficos **dibujados en el propio código** | Biblioteca de gráficos          | Son gráficos simples, y así siguen el aspecto y el tacto del resto de la app.         |
+
+## La API en Java
+
+La app funciona sola. Cuando alguien crea una cuenta, entra la API que hice con **Java 25** y **Spring
+Boot**: la app envía lo que cambió y recibe de vuelta el estado de la cuenta.
+
+<Diagram
+  label="El camino de un gasto"
+  flow={[
+    { title: "App en Flutter", detail: "guarda primero en el dispositivo, incluso sin internet" },
+    { title: "API en Spring Boot", detail: "verifica el acceso, valida y aplica los cambios" },
+    { title: "PostgreSQL", detail: "guarda los datos, separados por cuenta" },
+  ]}
+/>
+
+- **Cada uno solo ve lo suyo:** pedir un dato de otra persona responde "no encontrado", y la propia base
+  de datos impide mezclar cuentas, aunque falle el código Java.
+- **Nada se duplica:** el dispositivo crea el código del registro. Si se corta internet y lo envía de
+  nuevo, la API actualiza en vez de crear otro.
+- **Cuotas sin perder un centavo:** R$ 100,00 en 3 veces son 33,34 + 33,33 + 33,33.
+- **Cuenta protegida:** límite de intentos de contraseña, salir de todos los dispositivos y borrar la cuenta.
+- **65 pruebas automáticas**, la mayoría con un PostgreSQL real, creado solo para la prueba.
+
+La API está en un plan gratuito, que se apaga cuando nadie la usa. Por eso, el primer acceso a la cuenta
+puede tardar cerca de un minuto.
 
 ## Qué cambió en la versión 3
 
@@ -46,9 +73,9 @@ En diciembre de 2026 volví al proyecto por mi cuenta, con apoyo de agentes de I
 - **calendario de la libertad**: cuándo termina cada cuota y cuánto vuelve a tu bolsillo;
 - **personal y trabajo separados**, para quien mezcla los dos en el mismo celular;
 - **importar extracto o planilla**, y registrar un gasto escribiendo una frase;
-- **cuenta opcional**, con una API mía en Java y Spring Boot, para usarla en cualquier dispositivo.
+- **cuenta opcional**, para usarla en cualquier dispositivo.
 
-Son 155 pruebas automáticas.
+Son 155 pruebas automáticas en la app.
 
 En Android, la app también se hizo para leer los avisos del banco, escuchar tu voz y leer el precio de
 una etiqueta. Esa parte todavía falta probarla en un celular real. También falta el "olvidé mi contraseña".
@@ -56,7 +83,8 @@ una etiqueta. Esa parte todavía falta probarla en un celular real. También fal
 ## Links
 
 - [Abrir la app](https://kevinhsdev.github.io/fold/)
-- [Código en GitHub](https://github.com/kevinhsdev/fold)
+- [Código de la app en GitHub](https://github.com/kevinhsdev/fold)
+- [Código de la API en GitHub](https://github.com/kevinhsdev/studying-spring-boot-api-rest)
 
 Música del video de presentación: ["Ether Disco"](https://incompetech.com), de Kevin MacLeod, licencia
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), editada del original.

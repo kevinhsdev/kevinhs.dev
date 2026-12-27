@@ -164,6 +164,73 @@ export const projects = [
     hasCaseStudy: true,
   },
   {
+    slug: "fold",
+    title: "Fold",
+    tier: "featured",
+    status: "live",
+    year: 2026,
+    tagline: {
+      pt: "App em Flutter, com API própria em Java, que diz quanto dá para gastar hoje",
+      en: "A Flutter app, with its own Java API, that tells you how much you can spend today",
+      es: "App en Flutter, con API propia en Java, que dice cuánto puedes gastar hoy",
+    },
+    summary: {
+      pt: "App feito em equipe de 3 pessoas na faculdade. Ele soma contas, faturas e metas e mostra quanto dá para gastar hoje, avisa quando uma assinatura sobe ou uma cobrança se repete e diz se uma compra cabe antes de você pagar. Funciona sem cadastro, e quem quiser cria uma conta e usa em qualquer aparelho: por trás dela há uma API em Java com Spring Boot e PostgreSQL. Fui o desenvolvedor: o código Flutter e os testes são minha parte; o design original e a documentação ficaram com as colegas de equipe. Depois da entrega, refiz o app e fiz a API sozinho, com apoio de agentes de IA.",
+      en: "Built by a university team of 3. It adds up bills, card statements and goals to show how much you can spend today, warns you when a subscription goes up or a charge repeats, and tells you whether a purchase fits before you pay. It works without signing up, and anyone who wants to can create an account and use it on any device: behind it there is a Java API with Spring Boot and PostgreSQL. I was the developer: the Flutter code and the tests are my part; my teammates handled the original design and the documentation. After delivery, I rebuilt the app and built the API on my own, with help from AI agents.",
+      es: "App hecha en equipo de 3 personas en la universidad. Suma cuentas, facturas de tarjeta y metas y muestra cuánto puedes gastar hoy, avisa cuando una suscripción sube o un cobro se repite y dice si una compra cabe antes de pagar. Funciona sin registro, y quien quiera crea una cuenta y la usa en cualquier dispositivo: detrás hay una API en Java con Spring Boot y PostgreSQL. Fui el desarrollador: el código Flutter y las pruebas son mi parte; el diseño original y la documentación quedaron a cargo de mis compañeras de equipo. Después de la entrega, rehíce la app e hice la API por mi cuenta, con apoyo de agentes de IA.",
+    },
+    role: {
+      pt: "App em Flutter, API em Java e testes",
+      en: "Flutter app, Java API and tests",
+      es: "App en Flutter, API en Java y pruebas",
+    },
+    teamSize: 3,
+    metrics: [
+      {
+        value: "220",
+        label: {
+          pt: "testes automáticos (155 no app, 65 na API)",
+          en: "automated tests (155 in the app, 65 in the API)",
+          es: "pruebas automáticas (155 en la app, 65 en la API)",
+        },
+      },
+    ],
+    highlights: [
+      {
+        pt: "Regra de negócio separada das telas: o arquivo do modelo não importa nada do Flutter e pode ser testado sozinho.",
+        en: "Business rules kept apart from the screens: the model file imports nothing from Flutter and can be tested on its own.",
+        es: "Regla de negocio separada de las pantallas: el archivo del modelo no importa nada de Flutter y puede probarse solo.",
+      },
+      {
+        pt: "Dinheiro guardado em centavos inteiros, para a soma nunca errar por arredondamento.",
+        en: "Money is stored as whole cents, so totals never drift because of rounding.",
+        es: "El dinero se guarda en centavos enteros, para que la suma nunca falle por redondeo.",
+      },
+      {
+        pt: "155 testes automáticos: das contas ao uso do app, como lançar, importar uma planilha, apagar e desfazer.",
+        en: "155 automated tests, from the math to real use: adding, importing a spreadsheet, deleting and undoing.",
+        es: "155 pruebas automáticas: de las cuentas al uso de la app, como registrar, importar una planilla, borrar y deshacer.",
+      },
+      {
+        pt: "API em Java com Spring Boot: login com token, dados separados por conta e sincronização que não duplica lançamento.",
+        en: "Java API with Spring Boot: token login, data kept apart per account and a sync that never duplicates an entry.",
+        es: "API en Java con Spring Boot: acceso con token, datos separados por cuenta y sincronización que no duplica registros.",
+      },
+    ],
+    stack: ["Flutter", "Dart", "Java", "Spring Boot", "PostgreSQL", "Docker", "GitHub Pages"],
+    links: {
+      repo: "https://github.com/kevinhsdev/fold",
+      demo: "https://kevinhsdev.github.io/fold/",
+    },
+    presentation: {
+      src: "/projects/fold/demonstracao.mp4",
+      poster: "/projects/fold/poster.webp",
+      duration: "1:34",
+    },
+    teaser: { src: "/projects/fold/vitrine.mp4", poster: "/projects/fold/poster.webp" },
+    hasCaseStudy: true,
+  },
+  {
     slug: "apolo-studio",
     title: "Apolo Studio",
     tier: "featured",
@@ -338,77 +405,6 @@ export const projects = [
     },
     teaser: { src: "/projects/oase-lar/vitrine.mp4", poster: "/projects/oase-lar/vitrine.webp" },
     hasCaseStudy: true,
-  },
-  {
-    slug: "fold",
-    title: "Fold",
-    tier: "other",
-    status: "live",
-    year: 2026,
-    tagline: {
-      pt: "App em Flutter que diz quanto dá para gastar hoje sem apertar o mês",
-      en: "A Flutter app that tells you how much you can spend today without squeezing the month",
-      es: "App en Flutter que dice cuánto puedes gastar hoy sin apretar el mes",
-    },
-    summary: {
-      pt: "App feito em equipe de 3 pessoas na faculdade. Ele soma contas, faturas e metas e mostra quanto dá para gastar hoje, avisa quando uma assinatura sobe ou uma cobrança se repete e diz se uma compra cabe antes de você pagar. Funciona sem cadastro, e quem quiser cria uma conta e usa em qualquer aparelho. Fui o desenvolvedor: o código Flutter e os testes são minha parte; o design original e a documentação ficaram com as colegas de equipe. Depois da entrega, refiz o app sozinho, com apoio de agentes de IA.",
-      en: "Built by a university team of 3. It adds up bills, card statements and goals to show how much you can spend today, warns you when a subscription goes up or a charge repeats, and tells you whether a purchase fits before you pay. It works without signing up, and anyone who wants to can create an account and use it on any device. I was the developer: the Flutter code and the tests are my part; my teammates handled the original design and the documentation. After delivery, I rebuilt the app on my own, with help from AI agents.",
-      es: "App hecha en equipo de 3 personas en la universidad. Suma cuentas, facturas de tarjeta y metas y muestra cuánto puedes gastar hoy, avisa cuando una suscripción sube o un cobro se repite y dice si una compra cabe antes de pagar. Funciona sin registro, y quien quiera crea una cuenta y la usa en cualquier dispositivo. Fui el desarrollador: el código Flutter y las pruebas son mi parte; el diseño original y la documentación quedaron a cargo de mis compañeras de equipo. Después de la entrega, rehíce la app por mi cuenta, con apoyo de agentes de IA.",
-    },
-    role: {
-      pt: "Desenvolvimento em Flutter e testes",
-      en: "Flutter development and tests",
-      es: "Desarrollo en Flutter y pruebas",
-    },
-    teamSize: 3,
-    highlights: [
-      {
-        pt: "Regra de negócio separada das telas: o arquivo do modelo não importa nada do Flutter e pode ser testado sozinho.",
-        en: "Business rules kept apart from the screens: the model file imports nothing from Flutter and can be tested on its own.",
-        es: "Regla de negocio separada de las pantallas: el archivo del modelo no importa nada de Flutter y puede probarse solo.",
-      },
-      {
-        pt: "Dinheiro guardado em centavos inteiros, para a soma nunca errar por arredondamento.",
-        en: "Money is stored as whole cents, so totals never drift because of rounding.",
-        es: "El dinero se guarda en centavos enteros, para que la suma nunca falle por redondeo.",
-      },
-      {
-        pt: "155 testes automáticos: das contas ao uso do app, como lançar, importar uma planilha, apagar e desfazer.",
-        en: "155 automated tests, from the math to real use: adding, importing a spreadsheet, deleting and undoing.",
-        es: "155 pruebas automáticas: de las cuentas al uso de la app, como registrar, importar una planilla, borrar y deshacer.",
-      },
-    ],
-    stack: ["Flutter", "Dart", "Java", "Spring Boot", "PostgreSQL", "GitHub Pages"],
-    links: {
-      repo: "https://github.com/kevinhsdev/fold",
-      demo: "https://kevinhsdev.github.io/fold/",
-    },
-    presentation: {
-      src: "/projects/fold/demonstracao.mp4",
-      poster: "/projects/fold/poster.webp",
-      duration: "1:34",
-    },
-    teaser: { src: "/projects/fold/vitrine.mp4", poster: "/projects/fold/poster.webp" },
-    hasCaseStudy: true,
-  },
-  {
-    slug: "finance-api",
-    title: { pt: "API de Finanças", en: "Finance API", es: "API de Finanzas" },
-    tier: "other",
-    status: "in-development",
-    year: 2026,
-    tagline: {
-      pt: "API REST de finanças pessoais com Spring Boot",
-      en: "A personal finance REST API with Spring Boot",
-      es: "API REST de finanzas personales con Spring Boot",
-    },
-    summary: {
-      pt: "API para registrar receitas e despesas, que estou construindo por etapas para estudar Spring Boot. A base do projeto está pronta, com PostgreSQL subindo pelo Docker. As próximas etapas são gravar as transações no banco e abrir as rotas para criar, listar, editar e apagar. Um guia de estudo no repositório explica cada parte do código.",
-      en: "An API to record income and expenses, which I'm building in stages to study Spring Boot. The project base is ready, with PostgreSQL running through Docker. Next come saving transactions to the database and opening the routes to create, list, edit and delete them. A study guide in the repository explains every part of the code.",
-      es: "API para registrar ingresos y gastos, que estoy construyendo por etapas para estudiar Spring Boot. La base del proyecto está lista, con PostgreSQL levantado por Docker. Las próximas etapas son guardar las transacciones en la base de datos y abrir las rutas para crear, listar, editar y borrar. Una guía de estudio en el repositorio explica cada parte del código.",
-    },
-    stack: ["Java 25", "Spring Boot", "Spring Data JPA", "PostgreSQL", "Docker"],
-    links: { repo: "https://github.com/kevinhsdev/studying-spring-boot-api-rest" },
   },
   {
     slug: "rumo",

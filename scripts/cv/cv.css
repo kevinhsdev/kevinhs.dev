@@ -34,7 +34,7 @@
 }
 html {
   font:
-    9.5pt/1.62 Geist,
+    9.5pt/1.54 Geist,
     sans-serif;
   color: var(--ink);
   -webkit-print-color-adjust: exact;
@@ -89,7 +89,7 @@ hr {
 section {
   display: grid;
   grid-template-columns: 37mm 1fr;
-  margin-top: 22pt;
+  margin-top: 20pt;
 }
 h2 {
   padding-top: 2pt;
@@ -103,7 +103,7 @@ article {
   break-inside: avoid;
 }
 article + article {
-  margin-top: 13pt;
+  margin-top: 11pt;
 }
 section p + p,
 section .muted + ul {

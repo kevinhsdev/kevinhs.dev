@@ -1,6 +1,7 @@
 <Tldr>
   Um app de gastos feito **em equipe de 3 na faculdade**, em que cuidei do **código Flutter e dos
-  testes**. Ele responde uma pergunta só: **quanto dá para gastar hoje**.
+  testes**. Ele responde uma pergunta só: **quanto dá para gastar hoje**. Depois fiz a **API em
+  Java** que guarda a conta de quem usa em mais de um aparelho.
 </Tldr>
 
 ## Apresentação
@@ -23,7 +24,7 @@ em planilha dá trabalho, e o que dá trabalho a gente larga na segunda semana.
 ## Meu papel
 
 Trabalho em **equipe de 3 pessoas**. Fiquei com o **desenvolvimento**: todo o código Flutter e os
-testes. O design no Figma, a documentação e o quadro de tarefas ficaram com as minhas colegas.
+testes. O design no Figma, a documentação e o quadro de tarefas ficaram com as minhas colegas. A versão 3 e a API vieram depois da entrega, por minha conta.
 
 ## Decisões técnicas
 
@@ -34,6 +35,31 @@ testes. O design no Figma, a documentação e o quadro de tarefas ficaram com as
 | **Modelo sem Flutter** (`transacao.dart`) | Contas dentro das telas     | As regras podem ser testadas sozinhas, sem abrir o app.                             |
 | **Desfazer** em vez de "tem certeza?"     | Janela de confirmação       | Apagar fica rápido, e quem errou volta atrás, mesmo depois de apagar dois seguidos. |
 | Gráficos **desenhados no próprio código** | Biblioteca de gráficos      | São gráficos simples, e assim eles seguem o visual e o toque do resto do app.       |
+
+## A API em Java
+
+O app funciona sozinho. Quando a pessoa cria uma conta, entra a API que fiz com **Java 25** e **Spring
+Boot**: o app envia o que mudou e recebe de volta o estado da conta.
+
+<Diagram
+  label="O caminho de um gasto"
+  flow={[
+    { title: "App em Flutter", detail: "grava no aparelho primeiro, mesmo sem internet" },
+    { title: "API em Spring Boot", detail: "confere o login, valida e aplica as mudanças" },
+    { title: "PostgreSQL", detail: "guarda os dados, separados por conta" },
+  ]}
+/>
+
+- **Cada um só vê o que é seu:** pedir um dado de outra pessoa responde "não encontrado", e o próprio
+  banco impede misturar contas, mesmo que o Java falhe.
+- **Nada duplica:** o aparelho cria o código do lançamento. Se a internet cair no meio e ele enviar de
+  novo, a API atualiza em vez de criar outro.
+- **Parcelas sem perder centavo:** R$ 100,00 em 3 vezes vira 33,34 + 33,33 + 33,33.
+- **Conta protegida:** limite de tentativas de senha, sair de todos os aparelhos e apagar a conta.
+- **65 testes automáticos**, a maioria com um PostgreSQL de verdade, criado só para o teste.
+
+A API está em um plano gratuito, que desliga quando ninguém usa. Por isso, o primeiro acesso à conta
+pode levar cerca de um minuto.
 
 ## O que mudou na versão 3
 
@@ -46,9 +72,9 @@ Em dezembro de 2026 voltei ao projeto sozinho, com apoio de agentes de IA:
 - **calendário da liberdade**: quando cada parcela acaba e quanto volta para o bolso;
 - **pessoal e trabalho separados**, para quem mistura os dois no mesmo celular;
 - **importar extrato ou planilha**, e lançar um gasto escrevendo uma frase;
-- **conta opcional**, com uma API minha em Java e Spring Boot, para usar em qualquer aparelho.
+- **conta opcional**, para usar em qualquer aparelho.
 
-São 155 testes automáticos.
+São 155 testes automáticos no app.
 
 No Android, o app também foi feito para ler os avisos do banco, ouvir a sua voz e ler o preço de uma
 etiqueta. Essa parte ainda falta testar em um celular de verdade. Também falta o "esqueci a senha".
@@ -56,7 +82,8 @@ etiqueta. Essa parte ainda falta testar em um celular de verdade. Também falta 
 ## Links
 
 - [Abrir o app](https://kevinhsdev.github.io/fold/)
-- [Código no GitHub](https://github.com/kevinhsdev/fold)
+- [Código do app no GitHub](https://github.com/kevinhsdev/fold)
+- [Código da API no GitHub](https://github.com/kevinhsdev/studying-spring-boot-api-rest)
 
 Música do vídeo de apresentação: ["Ether Disco"](https://incompetech.com), de Kevin MacLeod, licença
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), editada do original.
