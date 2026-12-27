@@ -1,0 +1,65 @@
+<Tldr>
+  Um sistema para um **lar de idosos** que hoje anota tudo **à mão**. A equipe marca os remédios,
+  passa o plantão e acha a ficha de cada residente **num lugar só**, sem precisar de internet.
+</Tldr>
+
+## Apresentação
+
+<Video
+  src="/projects/oase-lar/apresentacao.mp4"
+  title="Apresentação"
+  duration="0:41"
+  label="Vídeo de apresentação do OASE Lar, com música"
+  cta="Assistir"
+/>
+
+O vídeo do topo mostra o sistema funcionando, com legenda em cada passo. Todos os residentes, nomes
+e telefones que aparecem são **fictícios**, da demonstração que vem no próprio sistema.
+
+## Problema
+
+O lar é mantido pela mesma instituição da escola onde eu trabalhei, e a gestão pediu um sistema
+parecido com o que fiz para a secretaria. Lá ainda é tudo à mão. Na troca
+de turno, uma pergunta simples como "alguém já deu o remédio das oito?" depende da memória de quem
+estava lá.
+
+## Como funciona
+
+- **Remédios de hoje:** a lista do dia por horário, com "Dei", "Recusou" e "Não dei". Fica gravado
+  quem marcou e a que horas, e o estoque baixa sozinho.
+- **Alergias:** se o remédio da receita bate com uma alergia da ficha, o sistema avisa antes de
+  salvar. O aviso ajuda, mas não substitui a conferência da enfermagem.
+- **Diário:** cada turno anota o que aconteceu, e quem chega lê tudo em ordem. O que é grave fica em
+  destaque até alguém resolver.
+- **Ficha do residente:** saúde, alergias e contato da família na mesma página.
+
+Também já existem agenda, sinais vitais, vacinas, estoque, escala e financeiro.
+
+## Decisões técnicas
+
+| Decisão                                        | Alternativa                | Por quê                                                                                     |
+| ---------------------------------------------- | -------------------------- | ------------------------------------------------------------------------------------------- |
+| Trava de dose dupla **no banco de dados**      | Conferir só na tela        | Mesmo com duas pessoas marcando ao mesmo tempo, só a primeira vale. A outra recebe o aviso. |
+| Roda **no computador do lar**, sem internet    | Sistema na nuvem           | Não tem mensalidade nem para quando a internet cai, e o dado de saúde não sai de lá.        |
+| **Nenhuma biblioteca externa**                 | Framework e pacotes do npm | Instalar é abrir um arquivo, e não há pacote para atualizar todo mês.                       |
+| **Cópias de segurança cifradas** (AES-256-GCM) | Copiar o arquivo do banco  | Se a cópia cair em mãos erradas, sem a senha ninguém lê.                                    |
+| **Demonstração fictícia** pronta para carregar | Testar com dados reais     | Dá para treinar a equipe e gravar vídeos sem expor ninguém.                                 |
+
+## Situação atual
+
+O sistema está **em desenvolvimento** e ainda **não está em uso**. Os requisitos estão sendo
+validados com a instituição; depois vêm a instalação e o treino da equipe.
+
+## Links
+
+- [Código no GitHub](https://github.com/kevinhsdev/morada), aberto e com o nome **Morada**, para que outros lares também possam
+  usar.
+
+## Créditos das músicas
+
+- ["EDM Detection Mode"](https://incompetech.com), de Kevin MacLeod, licença
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), editada do original (recortada e
+  esticada).
+- ["Secrets of the Schoolyard"](https://incompetech.com), de Kevin MacLeod, licença
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), editada do original (recortada e mixada
+  com efeitos sonoros).

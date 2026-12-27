@@ -1,0 +1,66 @@
+<Tldr>
+  A system for an **elderly care home** that still writes everything down **by hand**. The staff
+  check off medication, hand over shifts and find each resident's file **in one place**, with no
+  internet needed.
+</Tldr>
+
+## Presentation
+
+<Video
+  src="/projects/oase-lar/apresentacao.mp4"
+  title="Presentation"
+  duration="0:41"
+  label="OASE Lar presentation video, with music, in Portuguese"
+  cta="Watch"
+/>
+
+The video at the top shows the system working, with a caption for each step (in Portuguese). Every
+resident, name and phone number on screen is **fictional**, from the demo data that ships with the
+system.
+
+## Problem
+
+The home is run by the same institution as the school where I worked, and management asked for a
+system like the one I built for the school office. Everything there is
+still done by hand. At shift change, a simple question like "has anyone given the eight o'clock
+medicine?" depends on the memory of whoever was there.
+
+## How it works
+
+- **Today's medication:** the day's list by time, with "Given", "Refused" and "Not given". It records
+  who checked it and when, and the stock goes down by itself.
+- **Allergies:** if a prescribed medicine matches an allergy on file, the system warns before saving.
+  The warning helps, but does not replace the nursing staff's own check.
+- **Shift log:** each shift writes down what happened, and the next one reads it in order. Serious
+  events stay highlighted until someone resolves them.
+- **Resident file:** health, allergies and family contacts on the same page.
+
+Scheduling, vital signs, vaccines, inventory, staff roster and finances are also in place.
+
+## Technical decisions
+
+| Decision                                     | Alternative                | Why                                                                                             |
+| -------------------------------------------- | -------------------------- | ----------------------------------------------------------------------------------------------- |
+| Double-dose lock **in the database**         | Checking only on screen    | Even with two people marking at the same time, only the first counts. The other gets a warning. |
+| Runs **on the home's own computer**, offline | Cloud system               | No monthly fee, no downtime when the internet drops, and health data never leaves the place.    |
+| **No external libraries**                    | Framework and npm packages | Installing means opening one file, and there are no packages to update every month.             |
+| **Encrypted backups** (AES-256-GCM)          | Copying the database file  | If a copy ends up in the wrong hands, nobody can read it without the password.                  |
+| **Fictional demo data** ready to load        | Testing with real data     | The team can train, and I can record videos, without exposing anyone.                           |
+
+## Current status
+
+The system is **in development** and **not in use yet**. Requirements are being validated with the
+institution; installation and staff training come next.
+
+## Links
+
+- [Code on GitHub](https://github.com/kevinhsdev/morada), open source under the name **Morada**, so other care homes can use it too.
+
+## Music credits
+
+- ["EDM Detection Mode"](https://incompetech.com) by Kevin MacLeod, licensed under
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), edited from the original (trimmed and
+  stretched).
+- ["Secrets of the Schoolyard"](https://incompetech.com) by Kevin MacLeod, licensed under
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), edited from the original (trimmed and
+  mixed with sound effects).

@@ -23,7 +23,7 @@ export async function HomeProjects({ locale }: { locale: Locale }) {
     metric: p.metrics[0]
       ? { value: p.metrics[0].value, label: pick(p.metrics[0].label, locale) }
       : undefined,
-    // TODO(kevin): screenshots for oase-lar and finance-api.
+    // TODO(kevin): screenshots for finance-api.
     poster: p.teaser?.poster ?? p.presentation?.poster ?? p.cover,
     video: p.teaser?.src ?? p.presentation?.src,
   }));

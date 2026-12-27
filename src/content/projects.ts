@@ -330,7 +330,14 @@ export const projects = [
       es: "Medicación: cada horario solo puede marcarse una vez, lo que evita la dosis doble",
     },
     stack: ["Node.js", "node:sqlite", "JavaScript", "HTML", "CSS"],
-    privateCode: true,
+    links: { repo: "https://github.com/kevinhsdev/morada" },
+    presentation: {
+      src: "/projects/oase-lar/demonstracao.mp4",
+      poster: "/projects/oase-lar/poster.webp",
+      duration: "1:15",
+    },
+    teaser: { src: "/projects/oase-lar/vitrine.mp4", poster: "/projects/oase-lar/vitrine.webp" },
+    hasCaseStudy: true,
   },
   {
     slug: "fold",

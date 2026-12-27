@@ -1,0 +1,66 @@
+<Tldr>
+  Un sistema para una **residencia de ancianos** que hoy anota todo **a mano**. El equipo marca los
+  medicamentos, pasa el turno y encuentra la ficha de cada residente **en un solo lugar**, sin
+  necesitar internet.
+</Tldr>
+
+## Presentación
+
+<Video
+  src="/projects/oase-lar/apresentacao.mp4"
+  title="Presentación"
+  duration="0:41"
+  label="Video de presentación de OASE Lar, con música, en portugués"
+  cta="Ver"
+/>
+
+El video de arriba muestra el sistema funcionando, con un subtítulo en cada paso (en portugués).
+Todos los residentes, nombres y teléfonos que aparecen son **ficticios**, de la demostración que
+viene en el propio sistema.
+
+## Problema
+
+La residencia es de la misma institución que la escuela donde trabajé, y la dirección pidió un
+sistema parecido al que hice para la secretaría. Allí todo se hace
+todavía a mano. En el cambio de turno, una pregunta simple como "¿alguien ya dio el medicamento de
+las ocho?" depende de la memoria de quien estaba allí.
+
+## Cómo funciona
+
+- **Medicamentos de hoy:** la lista del día por horario, con "Dado", "Rechazó" y "No dado". Queda
+  registrado quién lo marcó y a qué hora, y el inventario baja solo.
+- **Alergias:** si el medicamento de la receta coincide con una alergia de la ficha, el sistema avisa
+  antes de guardar. El aviso ayuda, pero no reemplaza la verificación de enfermería.
+- **Diario:** cada turno anota lo que pasó, y quien llega lee todo en orden. Lo grave queda destacado
+  hasta que alguien lo resuelve.
+- **Ficha del residente:** salud, alergias y contacto de la familia en la misma página.
+
+También ya existen agenda, signos vitales, vacunas, inventario, turnos del personal y finanzas.
+
+## Decisiones técnicas
+
+| Decisión                                               | Alternativa                | Por qué                                                                                       |
+| ------------------------------------------------------ | -------------------------- | --------------------------------------------------------------------------------------------- |
+| Bloqueo de dosis doble **en la base de datos**         | Verificar solo en pantalla | Aunque dos personas marquen al mismo tiempo, solo vale la primera. La otra recibe el aviso.   |
+| Funciona **en la computadora del lugar**, sin internet | Sistema en la nube         | No tiene mensualidad ni se detiene si se cae internet, y los datos de salud no salen de allí. |
+| **Ninguna biblioteca externa**                         | Framework y paquetes npm   | Instalar es abrir un archivo, y no hay paquetes que actualizar cada mes.                      |
+| **Copias de seguridad cifradas** (AES-256-GCM)         | Copiar el archivo          | Si la copia cae en manos equivocadas, sin la contraseña nadie la lee.                         |
+| **Demostración ficticia** lista para cargar            | Probar con datos reales    | Se puede capacitar al equipo y grabar videos sin exponer a nadie.                             |
+
+## Situación actual
+
+El sistema está **en desarrollo** y todavía **no está en uso**. Los requisitos se están validando con
+la institución; después vienen la instalación y la capacitación del equipo.
+
+## Links
+
+- [Código en GitHub](https://github.com/kevinhsdev/morada), abierto y con el nombre **Morada**, para que otras residencias también puedan usarlo.
+
+## Créditos de las músicas
+
+- ["EDM Detection Mode"](https://incompetech.com), de Kevin MacLeod, licencia
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), editada del original (recortada y
+  estirada).
+- ["Secrets of the Schoolyard"](https://incompetech.com), de Kevin MacLeod, licencia
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), editada del original (recortada y
+  mezclada con efectos sonoros).
